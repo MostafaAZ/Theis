@@ -34,6 +34,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    "core.i18n.LanguageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "core.middleware.AppBoundaryMiddleware",
 ]
@@ -71,7 +72,7 @@ else:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
-            "NAME": os.environ.get("DATABASE_NAME", BASE_DIR / "db.sqlite3"),
+            "NAME": BASE_DIR / os.environ.get("DATABASE_NAME", "db.sqlite3"),
             "OPTIONS": {"timeout": 20},
         }
     }
@@ -89,6 +90,9 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 LANGUAGE_CODE = "en"
+# NFR-04: both applications in English and Arabic; the user switches at any time.
+LANGUAGES = [("en", "English"), ("ar", "العربية")]
+FORMAT_MODULE_PATH = ["core.formats"]
 TIME_ZONE = "Africa/Cairo"
 USE_I18N = True
 USE_TZ = True
@@ -120,6 +124,10 @@ B2B_BASE_URL = os.environ.get("B2B_BASE_URL", "http://localhost:8001")
 # In development the 2FA one-time code is also shown on screen so the
 # prototype can be demonstrated without a mail server.
 SHOW_DEV_OTP = DEBUG
+
+# Presentation mode: one-click login as any demo user and a "Switch user" menu.
+# Only the start-presentation launchers turn it on, and never with DEBUG off.
+DEMO_MODE = DEBUG and os.environ.get("KUBBAR_DEMO_MODE") == "1"
 
 MAX_UPLOAD_MB = 10
 DATA_UPLOAD_MAX_MEMORY_SIZE = 12 * 1024 * 1024
