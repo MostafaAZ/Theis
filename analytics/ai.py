@@ -129,14 +129,15 @@ def payload(data, filters_text):
     }
 
 
-def analyse(data, filters_text, perspective):
+def analyse(data, filters_text, perspective, language="en"):
     """Return {"summary", "findings", "impacts", "recommendations", "risks",
     "charts": {id: {"explain", "impact", "recommendation", "basis"}}}."""
     if not available():
         raise AIUnavailable("AI analysis is not set up: add an Anthropic API key.")
     body = payload(data, filters_text)
     label = dict(PERSPECTIVES).get(perspective, "CEO")
-    request = json.dumps({"perspective": perspective, "data": body}, sort_keys=True)
+    request = json.dumps({"perspective": perspective, "data": body, "language": language},
+                         sort_keys=True)
     key = "ai-analysis:" + hashlib.sha256(request.encode()).hexdigest()
     cached = cache.get(key)
     if cached:
@@ -151,6 +152,11 @@ def analyse(data, filters_text, perspective):
               f"to three risks; and, for every chart id in the data, the same four steps: "
               f"explain, impact, recommendation and basis.\n\n"
               f"Dashboard data (JSON):\n{json.dumps(body, ensure_ascii=False)}")
+    if language == "ar":
+        # NFR-04: the user reads the system in Arabic, so the analysis is written in Arabic.
+        prompt += ("\n\nWrite every text value in clear Modern Standard Arabic. Keep product "
+                   "names, lot numbers, document numbers, figures and currency codes exactly "
+                   "as they appear in the data.")
     result = _call(prompt)
     ids = {c["id"] for c in data["charts"]}
     result["charts"] = {c["id"]: {k: c[k] for k in ("explain", "impact", "recommendation",

@@ -5,6 +5,8 @@ def app_context(request):
     ctx = {"APP_NAME": getattr(settings, "APP_NAME", "ims"),
            "DEMO_MODE": getattr(settings, "DEMO_MODE", False),
            "IMS_URL": settings.IMS_BASE_URL, "B2B_URL": settings.B2B_BASE_URL}
+    lang = getattr(request, "LANG", "en")
+    ctx.update(LANG=lang, DIR="rtl" if lang == "ar" else "ltr")
     if ctx["DEMO_MODE"]:
         from core.demo import buyer_cards, staff_cards
 

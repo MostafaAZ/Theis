@@ -77,7 +77,8 @@ def ai_analysis(request):
     filters = Filters(request.POST, request.user)
     data = build(key, filters, _perspective(request))
     try:
-        result = ai.analyse(data, filters.as_text(), data["perspective"])
+        result = ai.analyse(data, filters.as_text(), data["perspective"],
+                            getattr(request, "LANG", "en"))
     except ai.AIUnavailable as e:
         return JsonResponse({"error": str(e)}, status=503)
     audit(request.user, AuditLog.DATA_SYNC, f"AI analysis of {data['title']}",

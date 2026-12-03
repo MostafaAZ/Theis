@@ -102,6 +102,21 @@ def login_verify(request):
 
 
 @require_POST
+def set_language(request, code):
+    """Switch the IMS between English and Arabic (NFR-04). The choice is kept
+    in the session and in a cookie, so it survives logging out."""
+    from core.i18n import COOKIE
+
+    code = "ar" if code == "ar" else "en"
+    nxt = request.GET.get("next") or "/"
+    if not url_has_allowed_host_and_scheme(nxt, allowed_hosts={request.get_host()}):
+        nxt = "/"
+    request.session["lang"] = code
+    response = redirect(nxt)
+    response.set_cookie(COOKIE, code, max_age=365 * 24 * 3600, samesite="Lax")
+    return response
+
+
 def logout_view(request):
     logout(request)
     messages.info(request, "You have been logged out.")

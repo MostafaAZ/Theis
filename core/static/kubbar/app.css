@@ -226,3 +226,26 @@ a.kpi:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(16,24,40,
 .rem-why dd { margin: 0; color: var(--ink-2); font-size: .9rem; line-height: 1.5; }
 .briefing ol.recs { padding-left: 1.2rem; margin: 0; }
 .briefing ol.recs li { margin-bottom: .6rem; color: var(--ink-2); }
+
+/* ---------- Language switch and right-to-left layout (NFR-04) ---------- */
+.lang-switch { border: 1px solid var(--line); border-radius: 999px; font-weight: 600; color: var(--ink-2); background: var(--card); }
+.lang-switch:hover { color: var(--brand); text-decoration: none; }
+.auth-lang { position: absolute; top: 1rem; inset-inline-end: 1rem; z-index: 5; }
+[dir="rtl"] body, [dir="rtl"] { --font: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", system-ui, Arial, sans-serif; }
+[dir="rtl"] .nav-mod { text-align: right; }
+[dir="rtl"] .nav-toggle .chev, [dir="rtl"] .nav-badge, [dir="rtl"] .topbar-right, [dir="rtl"] .task .bi-chevron-right { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .nav-toggle.collapsed .chev { transform: rotate(90deg); }
+[dir="rtl"] .nav-sub { padding: .42rem 2.65rem .42rem .75rem; }
+[dir="rtl"] .topbar-search i { left: auto; right: .85rem; }
+[dir="rtl"] .topbar-search input { padding: .5rem 2.3rem .5rem .8rem; }
+[dir="rtl"] .dot-badge { right: auto; left: 2px; }
+[dir="rtl"] .num { text-align: left; }
+[dir="rtl"] .task .bi-chevron-right { transform: scaleX(-1); }
+[dir="rtl"] .briefing { border-left: 1px solid var(--line); border-right: 4px solid #6250d6; }
+[dir="rtl"] .reminder { border-left: 1px solid var(--line); border-right: 4px solid var(--info); }
+[dir="rtl"] .reminder.prio-high { border-right-color: var(--bad); }
+[dir="rtl"] .reminder.prio-medium { border-right-color: var(--warn); }
+[dir="rtl"] .briefing ul, [dir="rtl"] .briefing ol.recs { padding-left: 0; padding-right: 1.2rem; }
+[dir="rtl"] .breadcrumb-item + .breadcrumb-item::before { float: right; padding-left: var(--bs-breadcrumb-item-padding-x); padding-right: 0; }
+[dir="rtl"] .bi-arrow-right::before, [dir="rtl"] .bi-chevron-right::before, [dir="rtl"] .bi-arrow-left::before { display: inline-block; transform: scaleX(-1); }
+[dir="rtl"] input[type="email"], [dir="rtl"] input[type="number"], [dir="rtl"] input[type="tel"], [dir="rtl"] .font-monospace { direction: ltr; text-align: right; }

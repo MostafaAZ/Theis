@@ -196,6 +196,7 @@ AR.update({
     "Sign in to see prices": "سجّل الدخول لرؤية الأسعار",
     "Verified buyers see prices": "الأسعار للمشترين الموثقين",
     "You save": "توفر",
+    "EGP": "جنيه",
     "Expires in": "تنتهي خلال",
     "Similar offers": "عروض مشابهة",
     "In stock": "متوفر",
@@ -263,7 +264,8 @@ def translate(text, lang):
 
 def language(request):
     """Language, layout direction and shop navigation for every platform page."""
-    lang = request.session.get("lang", "en") if hasattr(request, "session") else "en"
+    lang = getattr(request, "LANG", None) or (
+        request.session.get("lang", "en") if hasattr(request, "session") else "en")
     ctx = {"LANG": lang, "DIR": "rtl" if lang == "ar" else "ltr"}
     from core.models import ProductCategory
 

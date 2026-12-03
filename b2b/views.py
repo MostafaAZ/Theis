@@ -35,7 +35,7 @@ BANK_DETAILS = {
 
 
 def lang(request):
-    return request.session.get("lang", "en")
+    return getattr(request, "LANG", None) or request.session.get("lang", "en")
 
 
 def _err(request, exc):
@@ -61,9 +61,18 @@ def buyer_required(verified=False):
 
 
 def set_language(request, code):
-    request.session["lang"] = "ar" if code == "ar" else "en"
+    from django.utils.http import url_has_allowed_host_and_scheme
+
+    from core.i18n import COOKIE
+
+    code = "ar" if code == "ar" else "en"
+    request.session["lang"] = code
     nxt = request.GET.get("next", "/")
-    return redirect(nxt if nxt.startswith("/") else "/")
+    if not url_has_allowed_host_and_scheme(nxt, allowed_hosts={request.get_host()}):
+        nxt = "/"
+    response = redirect(nxt)
+    response.set_cookie(COOKIE, code, max_age=365 * 24 * 3600, samesite="Lax")
+    return response
 
 
 # --------------------------------------------------------------------------

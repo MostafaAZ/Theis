@@ -484,3 +484,40 @@ class ReminderTests(TestCase):
         self.assertTrue(Notification.objects.filter(
             user__email="procurement@kubbar.example",
             message__startswith="Reminder: Refresh the demand forecast").exists())
+
+
+class LanguageTests(TestCase):  # NFR-04
+    def setUp(self):
+        self.w = World()
+
+    def test_switch_to_arabic_and_back(self):
+        r = self.client.post("/lang/ar/?next=/login/")
+        self.assertRedirects(r, "/login/", fetch_redirect_response=False)
+        self.assertEqual(r.cookies["kubbar_lang"].value, "ar")
+        page = self.client.get("/login/").content.decode()
+        self.assertIn('dir="rtl"', page)
+        self.assertIn("تسجيل الدخول", page)
+        self.client.post("/lang/en/")
+        page = self.client.get("/login/").content.decode()
+        self.assertIn('dir="ltr"', page)
+        self.assertNotIn("تسجيل الدخول", page)
+
+    def test_signed_in_pages_translated(self):
+        self.client.force_login(self.w.user(Role.GM))
+        self.client.post("/lang/ar/")
+        page = self.client.get("/").content.decode()
+        self.assertIn('lang="ar"', page)
+        self.assertIn("English", page)  # the switch back
+
+    def test_next_must_stay_on_site(self):
+        r = self.client.post("/lang/ar/?next=https://evil.example/")
+        self.assertEqual(r["Location"], "/")
+
+    def test_engine(self):
+        from core.i18n import translate, translate_html
+        self.assertEqual(translate("Cancel this order?"), "هل تريد إلغاء هذا الطلب؟")
+        self.assertEqual(translate("Cancel this order?", "en"), "Cancel this order?")
+        html = translate_html('<p title="Cancel this order?">Cancel this order?</p>'
+                              '<script>var x = "Cancel this order?";</script>')
+        self.assertEqual(html.count("هل تريد إلغاء هذا الطلب؟"), 2)
+        self.assertIn('var x = "Cancel this order?"', html)

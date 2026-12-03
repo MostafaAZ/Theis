@@ -10,6 +10,7 @@ urlpatterns = [
     path("login/", auth.login_view, name="login"),
     path("login/verify/", auth.login_verify, name="login_verify"),
     path("logout/", auth.logout_view, name="logout"),
+    path("lang/<str:code>/", auth.set_language, name="set_language"),
     path("demo/login/<int:pk>/", demo.demo_login, name="demo_login"),
     path("demo/reset/", demo.demo_reset, name="demo_reset"),
     path("", auth.dashboard, name="dashboard"),

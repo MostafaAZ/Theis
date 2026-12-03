@@ -8,7 +8,7 @@
     <div class="shelf"><div class="d-flex small"><span>{% t "Expires in" %} {{ l.batch.days_to_expiry }} {% t "days" %}</span><span class="ms-auto text-muted">{{ l.batch.expiry_date|date:"d M Y" }}</span></div><div class="bar"><span style="width:{{ l.shelf_pct }}%;background:{{ l.shelf_colour }}"></span></div></div>
     <div class="mt-auto pt-1">
     {% if show_prices %}<div><span class="price">{{ l.clearance_price|egp }}</span> <small class="text-muted">EGP</small> <span class="was ms-1">{{ l.original_price|egp }}</span></div>
-      {% if l.blocked %}<div class="small text-danger mt-1"><i class="bi bi-slash-circle"></i> {% t "Not Available to Your Account" %}</div>{% else %}<div class="save">{% t "You save" %} {{ l.saving|egp }} EGP</div>{% endif %}
+      {% if l.blocked %}<div class="small text-danger mt-1"><i class="bi bi-slash-circle"></i> {% t "Not Available to Your Account" %}</div>{% else %}<div class="save">{% t "You save" %} {{ l.saving|egp }} {% t "EGP" %}</div>{% endif %}
     {% else %}<div class="lock-price"><i class="bi bi-lock me-1"></i>{% if user.is_authenticated %}{% t "Verified buyers see prices" %}{% else %}<a href="/login/" class="text-reset">{% t "Sign in to see prices" %}</a>{% endif %}</div>{% endif %}
     </div>
   </div>

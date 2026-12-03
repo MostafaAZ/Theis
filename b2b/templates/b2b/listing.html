@@ -21,7 +21,7 @@
     {% if show_prices %}
       <div class="was">{{ listing.original_price|egp }} EGP</div>
       <div class="price fs-2">{{ listing.clearance_price|egp }} <small class="fs-6 text-muted">EGP / {{ listing.batch.product.unit }}</small></div>
-      <div class="save mb-3">{% t "You save" %} {{ listing.saving|egp }} EGP (−{{ listing.discount_pct }}%)</div>
+      <div class="save mb-3">{% t "You save" %} {{ listing.saving|egp }} {% t "EGP" %} (−{{ listing.discount_pct }}%)</div>
       {% if reason %}<div class="alert alert-warning small mb-0">{% t reason %}</div>
       {% else %}<form method="post">{% csrf_token %}
         <label class="form-label">{% t "Quantity" %}</label>

@@ -34,6 +34,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    "core.i18n.LanguageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "core.middleware.AppBoundaryMiddleware",
 ]
@@ -89,6 +90,9 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 LANGUAGE_CODE = "en"
+# NFR-04: both applications in English and Arabic; the user switches at any time.
+LANGUAGES = [("en", "English"), ("ar", "العربية")]
+FORMAT_MODULE_PATH = ["core.formats"]
 TIME_ZONE = "Africa/Cairo"
 USE_I18N = True
 USE_TZ = True
